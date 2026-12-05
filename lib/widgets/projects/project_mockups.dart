@@ -61,7 +61,9 @@ class ProjectMockupPreview extends StatelessWidget {
               ),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(15),
-                child: _buildScreenContent(),
+                child: MediaQuery.withNoTextScaling(
+                  child: _buildScreenContent(),
+                ),
               ),
             ),
           ),
@@ -293,54 +295,67 @@ class _VoiceCalculatorScreen extends StatelessWidget {
       ),
       padding: const EdgeInsets.all(10),
       child: Column(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          const SizedBox(height: 2),
-          const Text(
-            '256 × 8 =',
-            style: TextStyle(
-              color: AppColors.softCyan,
-              fontSize: 9,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-          const Text(
-            '2048',
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 21,
-              fontWeight: FontWeight.w800,
-              letterSpacing: -0.5,
-            ),
-          ),
-          const Spacer(),
-          Container(
-            width: 34,
-            height: 34,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              gradient: const LinearGradient(
-                colors: [AppColors.skyBlue, AppColors.lavenderAccent],
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: AppColors.skyBlue.withValues(alpha: 0.45),
-                  blurRadius: 10,
+          const Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                '256 × 8 =',
+                style: TextStyle(
+                  color: AppColors.softCyan,
+                  fontSize: 9,
+                  fontWeight: FontWeight.w500,
+                  height: 1.2,
                 ),
-              ],
-            ),
-            child: const Icon(
-              Icons.mic_rounded,
-              color: Colors.white,
-              size: 18,
-            ),
+              ),
+              SizedBox(height: 2),
+              Text(
+                '2048',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 20,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: -0.5,
+                  height: 1.1,
+                ),
+              ),
+            ],
           ),
-          const SizedBox(height: 6),
-          const Text(
-            'Tap & Speak',
-            style: TextStyle(
-              color: Colors.white70,
-              fontSize: 7.5,
-            ),
+          Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 32,
+                height: 32,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: const LinearGradient(
+                    colors: [AppColors.skyBlue, AppColors.lavenderAccent],
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppColors.skyBlue.withValues(alpha: 0.45),
+                      blurRadius: 10,
+                    ),
+                  ],
+                ),
+                child: const Icon(
+                  Icons.mic_rounded,
+                  color: Colors.white,
+                  size: 17,
+                ),
+              ),
+              const SizedBox(height: 4),
+              const Text(
+                'Tap & Speak',
+                style: TextStyle(
+                  color: Colors.white70,
+                  fontSize: 7.5,
+                  height: 1.2,
+                ),
+              ),
+            ],
           ),
         ],
       ),
@@ -356,10 +371,11 @@ class _SpecialReminderScreen extends StatelessWidget {
     return Container(
       color: AppColors.mainBackground,
       padding: const EdgeInsets.all(9),
-      child: Column(
+      child: const Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          const Row(
+          Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Expanded(
@@ -371,6 +387,7 @@ class _SpecialReminderScreen extends StatelessWidget {
                     color: AppColors.primaryText,
                     fontSize: 9,
                     fontWeight: FontWeight.w800,
+                    height: 1.2,
                   ),
                 ),
               ),
@@ -386,23 +403,21 @@ class _SpecialReminderScreen extends StatelessWidget {
                       fontSize: 7.5,
                       fontWeight: FontWeight.w700,
                       color: AppColors.secondaryText,
+                      height: 1.2,
                     ),
                   ),
                 ],
               ),
             ],
           ),
-          const SizedBox(height: 7),
           _MiniReminderTile(
             dotColor: AppColors.skyBlue,
             text: 'Client Demo • 10 AM',
           ),
-          const SizedBox(height: 5),
           _MiniReminderTile(
             dotColor: AppColors.mintAccent,
             text: 'Anniversary Date',
           ),
-          const SizedBox(height: 5),
           _MiniReminderTile(
             dotColor: AppColors.lavenderAccent,
             text: 'Daily Checklist (3/4)',
@@ -422,7 +437,7 @@ class _MiniReminderTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 5),
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
       decoration: BoxDecoration(
         color: AppColors.whiteSurface,
         borderRadius: BorderRadius.circular(7),

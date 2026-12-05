@@ -52,6 +52,10 @@ void main() {
     await pumpAtSize(tester, const Size(390, 844));
     expect(find.byIcon(Icons.menu_rounded), findsOneWidget);
     expect(find.text('Available for Freelance Projects'), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.menu_rounded));
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('Projects'), findsWidgets);
   });
 
   testWidgets('Clicking Audio Cutter opens ProjectDetailsPage',

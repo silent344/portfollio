@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../theme/app_colors.dart';
+import '../../utils/resume_downloader.dart';
 import 'gradient_button.dart';
 
 /// Clean Resume preview modal triggered by the "Download Resume" header button.
@@ -36,42 +37,46 @@ class ResumeDialog extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Row(
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.all(10),
-                        decoration: BoxDecoration(
-                          color: AppColors.iceBlue,
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                        child: const Icon(
-                          Icons.description_outlined,
-                          color: AppColors.skyBlue,
-                          size: 22,
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      const Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'Kritik Khodiyar',
-                            style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w800,
-                              color: AppColors.primaryText,
-                            ),
+                  Expanded(
+                    child: Row(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(10),
+                          decoration: BoxDecoration(
+                            color: AppColors.iceBlue,
+                            borderRadius: BorderRadius.circular(14),
                           ),
-                          Text(
-                            'Flutter & Database Developer',
-                            style: TextStyle(
-                              fontSize: 13,
-                              color: AppColors.secondaryText,
-                            ),
+                          child: const Icon(
+                            Icons.description_outlined,
+                            color: AppColors.skyBlue,
+                            size: 22,
                           ),
-                        ],
-                      ),
-                    ],
+                        ),
+                        const SizedBox(width: 12),
+                        const Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Kritik Khodiyar',
+                                style: TextStyle(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w800,
+                                  color: AppColors.primaryText,
+                                ),
+                              ),
+                              Text(
+                                'Freelance Flutter & AI-Assisted App Developer',
+                                style: TextStyle(
+                                  fontSize: 12.5,
+                                  color: AppColors.secondaryText,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                   IconButton(
                     onPressed: () => Navigator.of(context).pop(),
@@ -94,13 +99,13 @@ class ResumeDialog extends StatelessWidget {
                     _ResumeRow(
                       title: 'Core Focus',
                       value:
-                          'Multi-platform Flutter apps, responsive UI/UX, and database-driven architectures.',
+                          'Modern mobile and web applications using Flutter and AI-assisted development tools.',
                     ),
                     SizedBox(height: 12),
                     _ResumeRow(
-                      title: 'Technologies',
+                      title: 'Skills',
                       value:
-                          'Flutter, Dart, MySQL, SQL, Database Design, Supabase, Firebase, HTML & CSS',
+                          'Flutter, Dart, Firebase, Supabase, MySQL, AI Tools',
                     ),
                     SizedBox(height: 12),
                     _ResumeRow(
@@ -134,13 +139,53 @@ class ResumeDialog extends StatelessWidget {
                 runSpacing: 12,
                 children: [
                   GradientButton(
+                    label: 'Download PDF',
+                    icon: Icons.download_rounded,
+                    onPressed: () async {
+                      try {
+                        await downloadResumePdf(
+                          'assets/resume/Kritik_Khodiyar_Resume.pdf',
+                          'Kritik_Khodiyar_Resume.pdf',
+                        );
+                        if (context.mounted) {
+                          Navigator.of(context).pop();
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: const Text('Resume PDF ready!'),
+                              behavior: SnackBarBehavior.floating,
+                              backgroundColor: AppColors.primaryText,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                            ),
+                          );
+                        }
+                      } catch (_) {
+                        if (context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: const Text(
+                                'Could not open resume PDF. Please try again.',
+                              ),
+                              behavior: SnackBarBehavior.floating,
+                              backgroundColor: AppColors.primaryText,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                            ),
+                          );
+                        }
+                      }
+                    },
+                  ),
+                  SoftOutlineButton(
                     label: 'Copy Summary',
                     icon: Icons.copy_rounded,
                     onPressed: () async {
                       await Clipboard.setData(
                         const ClipboardData(
                           text:
-                              'Kritik Khodiyar — Flutter Developer\nPhone: +91 8102575318\nEmail: khodiyarkritik97@gmail.com\nQualifications: BCA (IGNOU, 2026 — 59.68%), 12th (Jharkhand Board, 2022 — 64.8%), 10th (Jharkhand Board, 2020 — 64.8%)\nSkills: Flutter, Dart, MySQL, SQL, Database Design, Supabase, Firebase, HTML & CSS\nProjects: Audio Cutter, Video Cutter, Voice Calculator, Special Reminder',
+                              'Kritik Khodiyar — Freelance Flutter & AI-Assisted App Developer\nPhone: +91 8102575318\nEmail: khodiyarkritik97@gmail.com\nQualifications: BCA (IGNOU, 2026 — 59.68%), 12th (Jharkhand Board, 2022 — 64.8%), 10th (Jharkhand Board, 2020 — 64.8%)\nSkills: Flutter, Dart, Firebase, Supabase, MySQL, AI Tools\nProjects: Audio Cutter, Video Cutter, Voice Calculator, Special Reminder',
                         ),
                       );
                       if (context.mounted) {

@@ -294,6 +294,7 @@ class _MobileMenuButton extends StatelessWidget {
   void _openMobileMenu(BuildContext context) {
     showModalBottomSheet<void>(
       context: context,
+      isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (ctx) {
         return Container(
@@ -305,61 +306,66 @@ class _MobileMenuButton extends StatelessWidget {
             border: Border.all(color: AppColors.border),
             boxShadow: AppColors.hoverShadow,
           ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  const KritikLogo(),
-                  IconButton(
-                    onPressed: () => Navigator.of(ctx).pop(),
-                    icon: const Icon(Icons.close_rounded),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 12),
-              ...NavSection.values.map((section) {
-                final active = section == activeSection;
-                return Padding(
-                  padding: const EdgeInsets.only(bottom: 6),
-                  child: ListTile(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
+          child: Material(
+            type: MaterialType.transparency,
+            child: SingleChildScrollView(
+              child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const KritikLogo(),
+                    IconButton(
+                      onPressed: () => Navigator.of(ctx).pop(),
+                      icon: const Icon(Icons.close_rounded),
                     ),
-                    tileColor: active ? AppColors.iceBlue : Colors.transparent,
-                    leading: Icon(
-                      section.icon,
-                      color: active
-                          ? AppColors.skyBlue
-                          : AppColors.secondaryText,
-                    ),
-                    title: Text(
-                      section.label,
-                      style: TextStyle(
-                        fontWeight:
-                            active ? FontWeight.w700 : FontWeight.w600,
-                        color: active
-                            ? const Color(0xFF0284C7)
-                            : AppColors.primaryText,
+                  ],
+                ),
+                const SizedBox(height: 12),
+                ...NavSection.values.map((section) {
+                  final active = section == activeSection;
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 6),
+                    child: ListTile(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
                       ),
+                      tileColor: active ? AppColors.iceBlue : Colors.transparent,
+                      leading: Icon(
+                        section.icon,
+                        color: active
+                            ? AppColors.skyBlue
+                            : AppColors.secondaryText,
+                      ),
+                      title: Text(
+                        section.label,
+                        style: TextStyle(
+                          fontWeight:
+                              active ? FontWeight.w700 : FontWeight.w600,
+                          color: active
+                              ? const Color(0xFF0284C7)
+                              : AppColors.primaryText,
+                        ),
+                      ),
+                      onTap: () {
+                        Navigator.of(ctx).pop();
+                        onSelectSection(section);
+                      },
                     ),
-                    onTap: () {
-                      Navigator.of(ctx).pop();
-                      onSelectSection(section);
-                    },
-                  ),
-                );
-              }),
-              const SizedBox(height: 8),
-              _DownloadResumeButton(
-                onPressed: () {
-                  Navigator.of(ctx).pop();
-                  ResumeDialog.show(context);
-                },
+                  );
+                }),
+                const SizedBox(height: 8),
+                _DownloadResumeButton(
+                  onPressed: () {
+                    Navigator.of(ctx).pop();
+                    ResumeDialog.show(context);
+                  },
+                ),
+              ],
               ),
-            ],
+            ),
           ),
         );
       },

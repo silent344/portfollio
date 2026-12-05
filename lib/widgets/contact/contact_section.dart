@@ -4,11 +4,10 @@ import '../../models/project_model.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
 import '../common/glass_card.dart';
-import '../common/gradient_button.dart';
 import '../common/section_header.dart';
 
-/// "Let's Work Together" Contact section with Email, LinkedIn, GitHub,
-/// Upwork cards and an interactive Contact Inquiry modal.
+/// "Let's Work Together" Contact section with Email, Phone, LinkedIn,
+/// GitHub, and Upwork cards.
 class ContactSection extends StatelessWidget {
   const ContactSection({super.key});
 
@@ -27,26 +26,11 @@ class ContactSection extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SectionHeader(
+              const SectionHeader(
                 title: "Let's Work Together",
                 subtitle:
                     'Have a Flutter app or database project in mind? Reach out through any channel below.',
-                trailing: isMobile
-                    ? null
-                    : GradientButton(
-                        label: 'Send a Message',
-                        icon: Icons.send_rounded,
-                        onPressed: () => _ContactFormDialog.show(context),
-                      ),
               ),
-              if (isMobile) ...[
-                const SizedBox(height: 16),
-                GradientButton(
-                  label: 'Send a Message',
-                  icon: Icons.send_rounded,
-                  onPressed: () => _ContactFormDialog.show(context),
-                ),
-              ],
               const SizedBox(height: 26),
               LayoutBuilder(
                 builder: (context, constraints) {
@@ -187,197 +171,5 @@ class _ContactCard extends StatelessWidget {
         ),
       );
     }
-  }
-}
-
-class _ContactFormDialog extends StatefulWidget {
-  const _ContactFormDialog();
-
-  static Future<void> show(BuildContext context) {
-    return showDialog<void>(
-      context: context,
-      builder: (_) => const _ContactFormDialog(),
-    );
-  }
-
-  @override
-  State<_ContactFormDialog> createState() => _ContactFormDialogState();
-}
-
-class _ContactFormDialogState extends State<_ContactFormDialog> {
-  final _formKey = GlobalKey<FormState>();
-  final _nameController = TextEditingController();
-  final _emailController = TextEditingController();
-  final _messageController = TextEditingController();
-  bool _submitted = false;
-
-  @override
-  void dispose() {
-    _nameController.dispose();
-    _emailController.dispose();
-    _messageController.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Dialog(
-      backgroundColor: Colors.transparent,
-      insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
-      child: Container(
-        constraints: const BoxConstraints(maxWidth: 500),
-        padding: const EdgeInsets.all(28),
-        decoration: BoxDecoration(
-          color: AppColors.whiteSurface,
-          borderRadius: BorderRadius.circular(28),
-          border: Border.all(color: AppColors.border),
-          boxShadow: AppColors.hoverShadow,
-        ),
-        child: SingleChildScrollView(
-          child: _submitted
-              ? Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(16),
-                      decoration: const BoxDecoration(
-                        color: AppColors.softMint,
-                        shape: BoxShape.circle,
-                      ),
-                      child: const Icon(
-                        Icons.check_rounded,
-                        size: 34,
-                        color: AppColors.mintAccent,
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                    const Text(
-                      'Message Ready!',
-                      style: TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.primaryText,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    const Text(
-                      'Thank you for reaching out. Your inquiry has been prepared for Kritik Khodiyar.',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: AppColors.secondaryText,
-                        height: 1.5,
-                      ),
-                    ),
-                    const SizedBox(height: 20),
-                    GradientButton(
-                      label: 'Back to Portfolio',
-                      onPressed: () => Navigator.of(context).pop(),
-                    ),
-                  ],
-                )
-              : Form(
-                  key: _formKey,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          const Text(
-                            "Let's Work Together",
-                            style: TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.w800,
-                              color: AppColors.primaryText,
-                            ),
-                          ),
-                          IconButton(
-                            onPressed: () => Navigator.of(context).pop(),
-                            icon: const Icon(Icons.close_rounded),
-                            color: AppColors.secondaryText,
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 4),
-                      const Text(
-                        'Tell me about your Flutter or database project.',
-                        style: TextStyle(
-                          fontSize: 13.5,
-                          color: AppColors.secondaryText,
-                        ),
-                      ),
-                      const SizedBox(height: 18),
-                      TextFormField(
-                        controller: _nameController,
-                        decoration: _inputDecoration('Your Name'),
-                        validator: (v) => (v == null || v.trim().isEmpty)
-                            ? 'Please enter your name'
-                            : null,
-                      ),
-                      const SizedBox(height: 12),
-                      TextFormField(
-                        controller: _emailController,
-                        decoration: _inputDecoration('Your Email'),
-                        validator: (v) => (v == null || !v.contains('@'))
-                            ? 'Please enter a valid email'
-                            : null,
-                      ),
-                      const SizedBox(height: 12),
-                      TextFormField(
-                        controller: _messageController,
-                        maxLines: 4,
-                        decoration: _inputDecoration('Project Details'),
-                        validator: (v) => (v == null || v.trim().isEmpty)
-                            ? 'Please share a brief message'
-                            : null,
-                      ),
-                      const SizedBox(height: 20),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          SoftOutlineButton(
-                            label: 'Cancel',
-                            onPressed: () => Navigator.of(context).pop(),
-                          ),
-                          const SizedBox(width: 10),
-                          GradientButton(
-                            label: 'Send Inquiry',
-                            icon: Icons.send_rounded,
-                            onPressed: () {
-                              if (_formKey.currentState?.validate() ?? false) {
-                                setState(() => _submitted = true);
-                              }
-                            },
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-        ),
-      ),
-    );
-  }
-
-  InputDecoration _inputDecoration(String label) {
-    return InputDecoration(
-      labelText: label,
-      filled: true,
-      fillColor: AppColors.mainBackground,
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(color: AppColors.border),
-      ),
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(color: AppColors.border),
-      ),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(color: AppColors.skyBlue, width: 1.5),
-      ),
-    );
   }
 }

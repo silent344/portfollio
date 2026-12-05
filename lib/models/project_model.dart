@@ -1,12 +1,7 @@
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 
-enum ProjectKind {
-  audioCutter,
-  videoCutter,
-  voiceCalculator,
-  specialReminder,
-}
+enum ProjectKind { audioCutter, videoCutter, voiceCalculator, specialReminder }
 
 class ProjectItem {
   const ProjectItem({
@@ -21,6 +16,7 @@ class ProjectItem {
     required this.accentColor,
     required this.tintBackground,
     required this.platformLabel,
+    this.demoVideoAsset,
   });
 
   final String id;
@@ -34,6 +30,7 @@ class ProjectItem {
   final Color accentColor;
   final Color tintBackground;
   final String platformLabel;
+  final String? demoVideoAsset;
 }
 
 class SkillItem {
@@ -117,6 +114,7 @@ class PortfolioData {
       accentColor: AppColors.skyBlue,
       tintBackground: AppColors.iceBlue,
       platformLabel: 'Mobile & Desktop',
+      demoVideoAsset: 'assets/videos/audio_cutter.mp4',
     ),
     ProjectItem(
       id: 'video-cutter',
@@ -157,6 +155,7 @@ class PortfolioData {
       accentColor: AppColors.lavenderAccent,
       tintBackground: AppColors.lavenderGlow,
       platformLabel: 'Cross-Platform',
+      demoVideoAsset: 'assets/videos/voice_calculator.mp4',
     ),
     ProjectItem(
       id: 'special-reminder',
@@ -177,6 +176,7 @@ class PortfolioData {
       accentColor: AppColors.mintAccent,
       tintBackground: AppColors.softMint,
       platformLabel: 'Multi-Platform',
+      demoVideoAsset: 'assets/videos/special_reminder.mp4',
     ),
   ];
 
@@ -184,7 +184,8 @@ class PortfolioData {
     SkillItem(
       name: 'Flutter',
       category: 'UI Framework',
-      description: 'Responsive multi-platform apps with custom widgets & animations.',
+      description:
+          'Responsive multi-platform apps with custom widgets & animations.',
       icon: Icons.flutter_dash_rounded,
       accentColor: AppColors.skyBlue,
       tintColor: AppColors.iceBlue,
@@ -200,7 +201,8 @@ class PortfolioData {
     SkillItem(
       name: 'MySQL',
       category: 'Relational DB',
-      description: 'Structured relational schemas, joins, indexing, and queries.',
+      description:
+          'Structured relational schemas, joins, indexing, and queries.',
       icon: Icons.storage_rounded,
       accentColor: Color(0xFF0284C7),
       tintColor: AppColors.iceBlue,
@@ -208,7 +210,8 @@ class PortfolioData {
     SkillItem(
       name: 'SQL',
       category: 'Query Language',
-      description: 'Data modeling, aggregations, transactions, and optimization.',
+      description:
+          'Data modeling, aggregations, transactions, and optimization.',
       icon: Icons.table_chart_rounded,
       accentColor: AppColors.tealAccent,
       tintColor: AppColors.softMint,
@@ -216,7 +219,8 @@ class PortfolioData {
     SkillItem(
       name: 'Database Design',
       category: 'Architecture',
-      description: 'Normalized ER modeling for scalable, maintainable data flows.',
+      description:
+          'Normalized ER modeling for scalable, maintainable data flows.',
       icon: Icons.schema_rounded,
       accentColor: AppColors.lavenderAccent,
       tintColor: AppColors.lavenderGlow,
@@ -224,7 +228,8 @@ class PortfolioData {
     SkillItem(
       name: 'Supabase',
       category: 'Backend & Auth',
-      description: 'Postgres-backed auth, realtime sync, and row-level security.',
+      description:
+          'Postgres-backed auth, realtime sync, and row-level security.',
       icon: Icons.bolt_rounded,
       accentColor: AppColors.mintAccent,
       tintColor: AppColors.softMint,
@@ -240,7 +245,8 @@ class PortfolioData {
     SkillItem(
       name: 'HTML & CSS',
       category: 'Web Fundamentals',
-      description: 'Semantic markup, responsive layouts, and modern web styling.',
+      description:
+          'Semantic markup, responsive layouts, and modern web styling.',
       icon: Icons.web_rounded,
       accentColor: AppColors.skyBlue,
       tintColor: AppColors.iceBlue,
@@ -270,7 +276,7 @@ class PortfolioData {
       title: 'LinkedIn',
       handle: 'linkedin.com/in/kritik-khodiyar',
       subtitle: 'Connect professionally & view experience',
-      url: 'https://www.linkedin.com',
+      url: 'https://www.linkedin.com/in/kritikkhodiyar',
       icon: Icons.work_outline_rounded,
       accentColor: Color(0xFF0284C7),
       tintColor: AppColors.iceBlue,
@@ -279,7 +285,7 @@ class PortfolioData {
       title: 'GitHub',
       handle: 'github.com/kritik-khodiyar',
       subtitle: 'Explore repositories & Flutter code',
-      url: 'https://github.com',
+      url: 'https://github.com/silent344',
       icon: Icons.code_rounded,
       accentColor: AppColors.primaryText,
       tintColor: AppColors.lavenderGlow,

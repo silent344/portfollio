@@ -78,11 +78,32 @@ class _AboutCopy extends StatelessWidget {
         const SectionHeader(title: 'About Me'),
         const SizedBox(height: 18),
         Text(
-          "I'm a developer interested in building modern applications using Flutter and database technologies. I enjoy creating practical, user-friendly applications with clean interfaces and useful features.",
+          'I am a Freelance Flutter Developer who builds modern mobile and web applications using Flutter and AI-assisted development tools. I leverage AI tools for coding, UI design, debugging, and faster application development, turning ideas into functional digital products.',
           style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                 fontSize: 16,
                 height: 1.7,
               ),
+        ),
+        const SizedBox(height: 14),
+        Text.rich(
+          TextSpan(
+            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                  fontSize: 15.5,
+                  height: 1.6,
+                ),
+            children: const [
+              TextSpan(
+                text: 'Skills: ',
+                style: TextStyle(
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.primaryText,
+                ),
+              ),
+              TextSpan(
+                text: 'Flutter, Dart, Firebase, Supabase, MySQL, AI Tools.',
+              ),
+            ],
+          ),
         ),
         const SizedBox(height: 22),
         const Wrap(
